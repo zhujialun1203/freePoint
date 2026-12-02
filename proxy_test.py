@@ -281,14 +281,16 @@ def _stop(proc):
         except Exception: pass
 
 
-def _wait_ready(proc):
-    for _ in range(20):
-        time.sleep(0.4)
+def _wait_ready(proc, tries=60):
+    """等待 mihomo 控制端口就绪（最多 tries*0.5 秒，默认 30s，给 geodata 加载留足时间）"""
+    for _ in range(tries):
+        time.sleep(0.5)
         if proc.poll() is not None:
             return False
         try:
             with urllib.request.urlopen("http://%s/version" % CTRL, timeout=1.5) as r:
                 if r.status == 200:
+                    time.sleep(1.0)   # 就绪后再稳定 1s
                     return True
         except Exception:
             pass
