@@ -25,7 +25,7 @@ jobs:
       SPEED_SECONDS: "8"
       SPEED_WORKERS: "24"
       LISTEN_BASE: "21000"
-      MAX_CANDIDATES: "900"
+      MAX_CANDIDATES: "2000"
       PYTHONUNBUFFERED: "1"
     steps:
       - name: Checkout
