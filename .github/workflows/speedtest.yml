@@ -1,0 +1,91 @@
+name: FreeNodeSpeedTest
+
+# 每 2 小时自动跑一次：聚合免费节点 -> 真实下载测速 -> 提交订阅到 docs/
+on:
+  schedule:
+    - cron: "0 */1 * * *"      # UTC，每 2 小时
+  workflow_dispatch:             # 支持手动触发
+
+permissions:
+  contents: write
+
+concurrency:
+  group: freenode-speedtest
+  cancel-in-progress: false
+
+jobs:
+  speedtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      MIHOMO_BIN: ./mihomo
+      MIHOMO_DIR: ./mihomo
+      MIN_MBPS: "2"              # 阈值：2 MB/s ≈ 16 Mbps。改 0.25 即 2 Mbps
+      TEST_TIMEOUT_MS: "8000"
+      SPEED_SECONDS: "8"
+      SPEED_WORKERS: "24"
+      LISTEN_BASE: "21000"
+      MAX_CANDIDATES: "900"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install mihomo
+        run: |
+          set -euo pipefail
+          TAG=$(curl -fsSL https://api.github.com/repos/MetaCubeX/mihomo/releases/latest \
+                | sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p' | head -n1)
+          echo "latest mihomo tag: ${TAG:-<none>}"
+          URL="https://github.com/MetaCubeX/mihomo/releases/download/${TAG}/mihomo-linux-amd64-compatible-${TAG}.gz"
+          if ! curl -fsSL -o mihomo.gz "$URL"; then
+            echo "fallback to v1.19.10"
+            curl -fsSL -o mihomo.gz "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.10/mihomo-linux-amd64-compatible-v1.19.10.gz"
+          fi
+          gunzip -f mihomo.gz
+          chmod +x mihomo
+          ./mihomo -v
+
+      - name: Prepare geodata (avoid slow auto-download)
+        run: |
+          set -euo pipefail
+          mkdir -p mihomo
+          for f in country.mmdb geoip.metadb geosite.dat geoip.dat; do
+            curl -fsSL -o "mihomo/$f" "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/$f" || true
+          done
+          ls -l mihomo
+
+      - name: Run speed test
+        run: python3 proxy_test.py
+
+      - name: Publish subscription to docs/
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p docs
+          [ -f sub ]        && cp sub        docs/sub        || true
+          [ -f sub_2mbps ]  && cp sub_2mbps  docs/sub_2mbps  || true
+          [ -f nodes.txt ]  && cp nodes.txt  docs/nodes.txt  || true
+          [ -f report.csv ] && cp report.csv docs/report.csv || true
+          [ -f meta.json ]  && cp meta.json  docs/meta.json  || true
+          date -u +"%Y-%m-%dT%H:%M:%SZ" > docs/updated_at.txt
+          ls -l docs
+
+      - name: Commit & push
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs
+          if git diff --staged --quiet; then
+            echo "no changes to commit"
+          else
+            git commit -m "update nodes $(date -u +%FT%TZ)"
+            git push
+          fi
