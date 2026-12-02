@@ -1,0 +1,2 @@
+# 无第三方依赖：仅用 Python 3 标准库 + 系统 curl + mihomo 二进制（工作流自动下载）
+# 因此 requirements.txt 留空即可。
