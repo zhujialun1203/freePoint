@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
-      MIHOMO_BIN: ./mihomo
+      MIHOMO_BIN: ./mihomo-bin
       MIHOMO_DIR: ./mihomo
       MIN_MBPS: "2"              # 阈值：2 MB/s ≈ 16 Mbps。改 0.25 即 2 Mbps
       TEST_TIMEOUT_MS: "8000"
@@ -47,9 +47,9 @@ jobs:
             echo "fallback to v1.19.10"
             curl -fsSL -o mihomo.gz "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.10/mihomo-linux-amd64-compatible-v1.19.10.gz"
           fi
-          gunzip -f mihomo.gz
-          chmod +x mihomo
-          ./mihomo -v
+          gunzip -c mihomo.gz > mihomo-bin
+          chmod +x mihomo-bin
+          ./mihomo-bin -v
 
       - name: Prepare geodata (avoid slow auto-download)
         run: |
