@@ -37,7 +37,8 @@ CTRL = "127.0.0.1:19090"     # mihomo external-controller
 MIXED_PORT = 7891
 API_WORKERS = 40
 TCP_WORKERS = 128
-MAX_CANDIDATES = int(os.environ.get("MAX_CANDIDATES", "900"))  # TCP 可达后按延迟取最快前 N 进入真实测速，控制时长
+MAX_CANDIDATES = int(os.environ.get("MAX_CANDIDATES", "0"))  # 0=不限制，全量进入分批真实测速；>0 时按延迟取前 N 个
+SPEED_BATCH = int(os.environ.get("SPEED_BATCH", "500"))  # 每批起一个 mihomo 测速的候选数（控制单次配置规模）
 SERVE_TOP = int(os.environ.get("SERVE_TOP", "40"))    # 无可测速达标节点时，兜底对外提供最快前 N
 
 # ---- 下载速度测速参数 ----
@@ -372,11 +373,11 @@ def _speed_one(port):
     return None
 
 
-def real_test(cands):
-    """cands: list of (uri, host, port, key)。
-    返回 [dict(uri,host,port,google_ms,mbps,mbit)]：先 google 拨测判活，再逐节点真实下载测速。"""
+def _test_batch(batch):
+    """batch: list of (u,h,p,k)。起一个 mihomo（含本批 per-node listeners），google 判活+真实下载测速。
+    返回 [(u,h,p,google_ms,mbps)]。"""
     proxies, mapping = [], {}
-    for i, (u, h, p, k) in enumerate(cands):
+    for i, (u, h, p, k) in enumerate(batch):
         nm = "p%04d" % i
         try:
             pr = uri_to_proxy(u, nm)
@@ -386,82 +387,71 @@ def real_test(cands):
             continue
         proxies.append(pr)
         mapping[nm] = (u, h, p)
-    print("[*] 成功转成 mihomo 节点: %d / %d" % (len(proxies), len(cands)))
     if not proxies:
         return []
-
+    listeners, portmap = [], {}
+    for i, nm in enumerate(mapping):
+        port = LISTEN_BASE + i
+        portmap[nm] = port
+        listeners.append({"name": "sp%04d" % i, "type": "mixed",
+                          "port": port, "proxy": nm, "udp": False})
     proc = None
-    proc, _ = _start(proxies)
+    proc, _ = _start(proxies, listeners)
     if proc is None:
-        print("[!] mihomo 多次尝试仍未就绪")
         return []
-
     try:
-        # Stage1: Google 判活（记录真实耗时，作为可用性门槛）
         gpass = {}
         def gtask(nm):
             return nm, api_delay(nm, URL_GOOGLE)
         with ThreadPoolExecutor(max_workers=API_WORKERS) as ex:
             futs = [ex.submit(gtask, nm) for nm in mapping]
-            done = 0
             for fut in as_completed(futs):
                 nm, d = fut.result()
-                done += 1
-                if done % 100 == 0:
-                    print("    google 拨测 %d/%d" % (done, len(mapping)))
                 if d is not None and d > 0:
                     gpass[nm] = d
-        print("[*] 实测能访问 Google: %d / %d" % (len(gpass), len(mapping)))
         if not gpass:
             return []
-
-        # Stage2: 给每个存活节点绑定一个独立入站端口，直接经它下载测速
-        prox_by_name = {p["name"]: p for p in proxies}
-        speed_names = list(gpass.keys())
-        proxies2 = [prox_by_name[nm] for nm in speed_names]
-        listeners, portmap = [], {}
-        for i, nm in enumerate(speed_names):
-            port = LISTEN_BASE + i
-            portmap[nm] = port
-            listeners.append({"name": "sp%04d" % i, "type": "mixed",
-                              "port": port, "proxy": nm, "udp": False})
-        # 重启 mihomo 带上 per-node listeners
-        _stop(proc)
-        proc = None
-        proc, _ = _start(proxies2, listeners)
-        if proc is None:
-            print("[!] 带 listeners 的 mihomo 启动失败")
-            return []
-
-        print("[*] 真实下载测速（%d 个节点，%d 并发）..." % (len(speed_names), SPEED_WORKERS))
         speed = {}
-
         def stask(nm):
             return nm, _speed_one(portmap[nm])
-
         with ThreadPoolExecutor(max_workers=SPEED_WORKERS) as ex:
-            futs = [ex.submit(stask, nm) for nm in speed_names]
-            done = 0
+            futs = [ex.submit(stask, nm) for nm in gpass]
             for fut in as_completed(futs):
                 nm, mb = fut.result()
-                done += 1
-                if done % 20 == 0:
-                    print("    测速 %d/%d" % (done, len(speed_names)))
                 if mb is not None and mb > 0:
                     speed[nm] = mb
-        print("[*] 测速成功(有下载量): %d / %d" % (len(speed), len(speed_names)))
-
         out = []
         for nm, mb in speed.items():
             u, h, p = mapping[nm]
-            out.append({"uri": u, "host": h, "port": p,
-                        "google_ms": gpass[nm], "mbps": round(mb, 3),
-                        "mbit": round(mb * 8, 1)})
+            out.append((u, h, p, gpass[nm], mb))
         return out
     finally:
         if proc is not None:
             _stop(proc)
 
+
+def real_test(cands):
+    """分批真实拨测：每批 SPEED_BATCH 个候选起一次 mihomo，覆盖全部候选。
+    返回 [dict(uri,host,port,google_ms,mbps,mbit)]。"""
+    total = len(cands)
+    bs = max(50, SPEED_BATCH)
+    out = []
+    bi = 0
+    for start in range(0, total, bs):
+        bi += 1
+        batch = cands[start:start + bs]
+        print("[*] 批次 %d/%d：候选 %d 个 ..." % (bi, (total + bs - 1) // bs, len(batch)))
+        try:
+            res = _test_batch(batch)
+        except Exception as e:
+            print("[!] 批次 %d 异常: %s" % (bi, e))
+            res = []
+        print("[*] 批次 %d：google通且有下载量 = %d" % (bi, len(res)))
+        for (u, h, p, gm, mb) in res:
+            out.append({"uri": u, "host": h, "port": p,
+                        "google_ms": gm, "mbps": round(mb, 3),
+                        "mbit": round(mb * 8, 1)})
+    return out
 
 
 def main():
@@ -501,7 +491,7 @@ def main():
     print("[*] TCP 可达: %d" % len(reach))
 
     # 按 TCP 延迟从小到大取前 MAX_CANDIDATES 个，控制真实测速耗时
-    if len(reach) > MAX_CANDIDATES:
+    if MAX_CANDIDATES > 0 and len(reach) > MAX_CANDIDATES:
         reach.sort(key=lambda x: x[4])
         reach = reach[:MAX_CANDIDATES]
         print("[*] 候选过多，按延迟取最快前 %d 个进入真实测速" % MAX_CANDIDATES)
