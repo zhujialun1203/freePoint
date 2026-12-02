@@ -1,0 +1,13 @@
+# 运行产物（不提交到仓库；只有 docs/ 下的对外订阅会被提交）
+mihomo/
+sub
+sub_2mbps
+nodes.txt
+report.csv
+meta.json
+pub/
+__pycache__/
+*.pyc
+*.log
+_smoke.py
+_tgdbg.py
