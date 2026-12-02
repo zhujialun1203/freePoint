@@ -2,6 +2,10 @@
 
 在 **GitHub Actions 的海外 runner** 上定时（每 2 小时）聚合一批免费节点 → 真实下载测速 → 只保留 ≥ 2 MB/s 的节点 → 自动提交到 `docs/`。**无需你本机开机，也无需服务器**，直接用一个订阅链接订阅即可。
 
+> **本仓库地址**：https://github.com/zhujialun1203/freePoint
+> **订阅（已可用）**：`https://cdn.jsdelivr.net/gh/zhujialun1203/freePoint@main/docs/sub`
+> ⚠️ 首次启用只需一步：把仓库里的 `workflow-speedtest.yml` 复制成 `.github/workflows/speedtest.yml`（网页：Add file → Create new file，文件名填 `.github/workflows/speedtest.yml`，内容粘贴自 `workflow-speedtest.yml`）。提交后 Actions 即按每 2 小时自动运行。
+
 ## 目录结构
 ```
 .
@@ -35,11 +39,11 @@
 
 ## 你的订阅地址（把 `<USER>/<REPO>` 换成你的）
 - 国内推荐（jsDelivr 加速）：
-  `https://cdn.jsdelivr.net/gh/<USER>/<REPO>@main/docs/sub`
+  `https://cdn.jsdelivr.net/gh/zhujialun1203/freePoint@main/docs/sub`
 - GitHub 直连（raw）：
-  `https://raw.githubusercontent.com/<USER>/<REPO>/main/docs/sub`
+  `https://raw.githubusercontent.com/zhujialun1203/freePoint/main/docs/sub`
 - ghproxy 镜像：
-  `https://ghproxy.net/https://raw.githubusercontent.com/<USER>/<REPO>/main/docs/sub`
+  `https://ghproxy.net/https://raw.githubusercontent.com/zhujialun1203/freePoint/main/docs/sub`
 - 仅 ≥2MB/s 档：把结尾 `docs/sub` 换成 `docs/sub_2mbps`。
 
 > Clash/Verge/v2rayN/Shadowrocket 直接粘贴 jsDelivr 那个链接即可（通用 Base64）。
