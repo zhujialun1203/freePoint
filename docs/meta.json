@@ -1,14 +1,14 @@
 {
-  "timestamp": "2026-12-17 02:12:18",
-  "elapsed_sec": 370.2,
+  "timestamp": "2026-12-17 16:26:07",
+  "elapsed_sec": 338.0,
   "sources": {
     "Pawdroid/Free-servers": {
       "status": "OK",
-      "count": 16
+      "count": 15
     },
     "Pawdroid-cloudflare": {
       "status": "OK",
-      "count": 16
+      "count": 15
     },
     "aiboboxx/v2rayfree": {
       "status": "OK",
@@ -16,7 +16,7 @@
     },
     "ermaozi/get_subscribe-v2ray": {
       "status": "OK",
-      "count": 440
+      "count": 431
     },
     "ripaojiedian/freenode": {
       "status": "OK",
@@ -24,11 +24,11 @@
     },
     "mfuu/v2ray": {
       "status": "OK",
-      "count": 114
+      "count": 125
     },
     "peasoft/NoMoreWalls": {
       "status": "OK",
-      "count": 365
+      "count": 367
     },
     "freefq/free-v2": {
       "status": "OK",
@@ -36,31 +36,31 @@
     },
     "snakem982/proxypool": {
       "status": "OK",
-      "count": 63
+      "count": 64
     },
     "Barabama/FreeNodes-merged": {
       "status": "OK",
-      "count": 2452
+      "count": 2475
     },
     "zhuhaiuk/free-nodes": {
       "status": "OK",
-      "count": 4
+      "count": 5
     },
     "xyfqzy/free-nodes": {
       "status": "OK",
-      "count": 1
+      "count": 15
     },
     "peasoft/NoMoreWalls-raw": {
       "status": "OK",
-      "count": 365
+      "count": 367
     },
     "barry-far/V2ray-Config": {
       "status": "OK",
-      "count": 8637
+      "count": 8775
     },
     "mahdibland/V2RayAggregator": {
       "status": "OK",
-      "count": 4557
+      "count": 4574
     },
     "tg/@freev2ray6": {
       "status": "OK",
@@ -72,7 +72,7 @@
     },
     "tg/@v2rayngvpn": {
       "status": "OK",
-      "count": 41
+      "count": 50
     },
     "tg/@clash_node_share": {
       "status": "OK",
@@ -91,24 +91,24 @@
       "count": 0
     }
   },
-  "raw_uris": 17173,
-  "parsed_unique": 10365,
+  "raw_uris": 17380,
+  "parsed_unique": 10647,
   "tcp_reachable": 2000,
-  "verified_working_google": 349,
+  "verified_working_google": 276,
   "speed_threshold_MBps": 2.0,
-  "speed_pass": 330,
-  "served_count": 330,
+  "speed_pass": 267,
+  "served_count": 267,
   "served_mode": "speed>=2.00MBps",
   "criterion": "real download MB/s via mihomo per-node listener (cloudflare/cachefly/ovh)",
   "speed_distribution": {
-    "ge_0.5MBps": 349,
-    "ge_1MBps": 349,
-    "ge_2MBps": 330,
-    "ge_3MBps": 311,
-    "ge_5MBps": 299,
-    "ge_8MBps": 199,
-    "ge_10MBps": 63
+    "ge_0.5MBps": 276,
+    "ge_1MBps": 276,
+    "ge_2MBps": 267,
+    "ge_3MBps": 261,
+    "ge_5MBps": 251,
+    "ge_8MBps": 238,
+    "ge_10MBps": 228
   },
-  "best_MBps": 169.423,
-  "median_MBps": 8.226
+  "best_MBps": 46.275,
+  "median_MBps": 19.794
 }
