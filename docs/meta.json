@@ -1,14 +1,14 @@
 {
-  "timestamp": "2026-12-18 18:47:12",
-  "elapsed_sec": 345.8,
+  "timestamp": "2026-12-18 22:45:25",
+  "elapsed_sec": 328.4,
   "sources": {
     "Pawdroid/Free-servers": {
       "status": "OK",
-      "count": 19
+      "count": 20
     },
     "Pawdroid-cloudflare": {
       "status": "OK",
-      "count": 19
+      "count": 20
     },
     "aiboboxx/v2rayfree": {
       "status": "OK",
@@ -28,7 +28,7 @@
     },
     "peasoft/NoMoreWalls": {
       "status": "OK",
-      "count": 378
+      "count": 355
     },
     "freefq/free-v2": {
       "status": "OK",
@@ -44,19 +44,19 @@
     },
     "zhuhaiuk/free-nodes": {
       "status": "OK",
-      "count": 7
+      "count": 19
     },
     "xyfqzy/free-nodes": {
       "status": "OK",
-      "count": 2
+      "count": 6
     },
     "peasoft/NoMoreWalls-raw": {
       "status": "OK",
-      "count": 378
+      "count": 355
     },
     "barry-far/V2ray-Config": {
       "status": "OK",
-      "count": 8491
+      "count": 8522
     },
     "mahdibland/V2RayAggregator": {
       "status": "OK",
@@ -72,7 +72,7 @@
     },
     "tg/@v2rayngvpn": {
       "status": "OK",
-      "count": 30
+      "count": 29
     },
     "tg/@clash_node_share": {
       "status": "OK",
@@ -91,24 +91,24 @@
       "count": 0
     }
   },
-  "raw_uris": 17566,
-  "parsed_unique": 10832,
+  "raw_uris": 17568,
+  "parsed_unique": 10989,
   "tcp_reachable": 2000,
   "verified_working_google": 150,
   "speed_threshold_MBps": 2.0,
-  "speed_pass": 136,
-  "served_count": 136,
+  "speed_pass": 148,
+  "served_count": 148,
   "served_mode": "speed>=2.00MBps",
   "criterion": "real download MB/s via mihomo per-node listener (cloudflare/cachefly/ovh)",
   "speed_distribution": {
     "ge_0.5MBps": 150,
     "ge_1MBps": 150,
-    "ge_2MBps": 136,
-    "ge_3MBps": 131,
-    "ge_5MBps": 127,
-    "ge_8MBps": 122,
-    "ge_10MBps": 120
+    "ge_2MBps": 148,
+    "ge_3MBps": 144,
+    "ge_5MBps": 134,
+    "ge_8MBps": 127,
+    "ge_10MBps": 121
   },
-  "best_MBps": 53.43,
-  "median_MBps": 20.933
+  "best_MBps": 41.907,
+  "median_MBps": 21.881
 }
