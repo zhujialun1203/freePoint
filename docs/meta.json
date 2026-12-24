@@ -1,14 +1,14 @@
 {
-  "timestamp": "2026-12-23 21:56:09",
-  "elapsed_sec": 308.8,
+  "timestamp": "2026-12-24 02:23:36",
+  "elapsed_sec": 355.9,
   "sources": {
     "Pawdroid/Free-servers": {
       "status": "OK",
-      "count": 9
+      "count": 11
     },
     "Pawdroid-cloudflare": {
       "status": "OK",
-      "count": 9
+      "count": 11
     },
     "aiboboxx/v2rayfree": {
       "status": "OK",
@@ -16,7 +16,7 @@
     },
     "ermaozi/get_subscribe-v2ray": {
       "status": "OK",
-      "count": 442
+      "count": 357
     },
     "ripaojiedian/freenode": {
       "status": "OK",
@@ -24,11 +24,11 @@
     },
     "mfuu/v2ray": {
       "status": "OK",
-      "count": 113
+      "count": 111
     },
     "peasoft/NoMoreWalls": {
       "status": "OK",
-      "count": 323
+      "count": 307
     },
     "freefq/free-v2": {
       "status": "OK",
@@ -36,7 +36,7 @@
     },
     "snakem982/proxypool": {
       "status": "OK",
-      "count": 48
+      "count": 34
     },
     "Barabama/FreeNodes-merged": {
       "status": "OK",
@@ -44,15 +44,15 @@
     },
     "zhuhaiuk/free-nodes": {
       "status": "OK",
-      "count": 4
+      "count": 3
     },
     "xyfqzy/free-nodes": {
       "status": "OK",
-      "count": 1
+      "count": 0
     },
     "peasoft/NoMoreWalls-raw": {
       "status": "OK",
-      "count": 323
+      "count": 307
     },
     "barry-far/V2ray-Config": {
       "status": "OK",
@@ -91,24 +91,24 @@
       "count": 0
     }
   },
-  "raw_uris": 17439,
-  "parsed_unique": 10646,
+  "raw_uris": 17308,
+  "parsed_unique": 10572,
   "tcp_reachable": 2000,
-  "verified_working_google": 216,
+  "verified_working_google": 459,
   "speed_threshold_MBps": 2.0,
-  "speed_pass": 210,
-  "served_count": 210,
+  "speed_pass": 446,
+  "served_count": 446,
   "served_mode": "speed>=2.00MBps",
   "criterion": "real download MB/s via mihomo per-node listener (cloudflare/cachefly/ovh)",
   "speed_distribution": {
-    "ge_0.5MBps": 216,
-    "ge_1MBps": 216,
-    "ge_2MBps": 210,
-    "ge_3MBps": 204,
-    "ge_5MBps": 188,
-    "ge_8MBps": 172,
-    "ge_10MBps": 165
+    "ge_0.5MBps": 459,
+    "ge_1MBps": 459,
+    "ge_2MBps": 446,
+    "ge_3MBps": 425,
+    "ge_5MBps": 252,
+    "ge_8MBps": 197,
+    "ge_10MBps": 184
   },
-  "best_MBps": 121.504,
-  "median_MBps": 17.637
+  "best_MBps": 88.986,
+  "median_MBps": 5.207
 }
