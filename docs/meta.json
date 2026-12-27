@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-12-27 14:21:53",
-  "elapsed_sec": 333.9,
+  "timestamp": "2026-12-27 19:33:32",
+  "elapsed_sec": 302.9,
   "sources": {
     "Pawdroid/Free-servers": {
       "status": "OK",
@@ -24,11 +24,11 @@
     },
     "mfuu/v2ray": {
       "status": "OK",
-      "count": 143
+      "count": 117
     },
     "peasoft/NoMoreWalls": {
       "status": "OK",
-      "count": 378
+      "count": 386
     },
     "freefq/free-v2": {
       "status": "OK",
@@ -44,7 +44,7 @@
     },
     "zhuhaiuk/free-nodes": {
       "status": "OK",
-      "count": 11
+      "count": 10
     },
     "xyfqzy/free-nodes": {
       "status": "OK",
@@ -56,11 +56,11 @@
     },
     "barry-far/V2ray-Config": {
       "status": "OK",
-      "count": 7899
+      "count": 7897
     },
     "mahdibland/V2RayAggregator": {
       "status": "OK",
-      "count": 4170
+      "count": 1483
     },
     "tg/@freev2ray6": {
       "status": "OK",
@@ -72,7 +72,7 @@
     },
     "tg/@v2rayngvpn": {
       "status": "OK",
-      "count": 79
+      "count": 83
     },
     "tg/@clash_node_share": {
       "status": "OK",
@@ -91,24 +91,24 @@
       "count": 0
     }
   },
-  "raw_uris": 18595,
-  "parsed_unique": 11094,
+  "raw_uris": 15891,
+  "parsed_unique": 8861,
   "tcp_reachable": 2000,
-  "verified_working_google": 311,
+  "verified_working_google": 630,
   "speed_threshold_MBps": 2.0,
-  "speed_pass": 295,
-  "served_count": 295,
+  "speed_pass": 615,
+  "served_count": 615,
   "served_mode": "speed>=2.00MBps",
   "criterion": "real download MB/s via mihomo per-node listener (cloudflare/cachefly/ovh)",
   "speed_distribution": {
-    "ge_0.5MBps": 311,
-    "ge_1MBps": 311,
-    "ge_2MBps": 295,
-    "ge_3MBps": 279,
-    "ge_5MBps": 260,
-    "ge_8MBps": 252,
-    "ge_10MBps": 246
+    "ge_0.5MBps": 630,
+    "ge_1MBps": 630,
+    "ge_2MBps": 615,
+    "ge_3MBps": 603,
+    "ge_5MBps": 573,
+    "ge_8MBps": 541,
+    "ge_10MBps": 510
   },
-  "best_MBps": 54.633,
-  "median_MBps": 24.776
+  "best_MBps": 129.808,
+  "median_MBps": 17.201
 }
