@@ -1,18 +1,18 @@
 {
-  "timestamp": "2026-12-31 01:01:38",
-  "elapsed_sec": 387.7,
+  "timestamp": "2026-12-31 07:50:32",
+  "elapsed_sec": 313.2,
   "sources": {
     "Pawdroid/Free-servers": {
       "status": "OK",
-      "count": 7
+      "count": 6
     },
     "Pawdroid-cloudflare": {
       "status": "OK",
-      "count": 7
+      "count": 6
     },
     "aiboboxx/v2rayfree": {
       "status": "OK",
-      "count": 20
+      "count": 18
     },
     "ermaozi/get_subscribe-v2ray": {
       "status": "OK",
@@ -24,11 +24,11 @@
     },
     "mfuu/v2ray": {
       "status": "OK",
-      "count": 105
+      "count": 104
     },
     "peasoft/NoMoreWalls": {
       "status": "OK",
-      "count": 335
+      "count": 336
     },
     "freefq/free-v2": {
       "status": "OK",
@@ -44,7 +44,7 @@
     },
     "zhuhaiuk/free-nodes": {
       "status": "OK",
-      "count": 4
+      "count": 3
     },
     "xyfqzy/free-nodes": {
       "status": "OK",
@@ -52,15 +52,15 @@
     },
     "peasoft/NoMoreWalls-raw": {
       "status": "OK",
-      "count": 335
+      "count": 336
     },
     "barry-far/V2ray-Config": {
       "status": "OK",
-      "count": 8017
+      "count": 7863
     },
     "mahdibland/V2RayAggregator": {
       "status": "OK",
-      "count": 4257
+      "count": 4305
     },
     "tg/@freev2ray6": {
       "status": "OK",
@@ -72,7 +72,7 @@
     },
     "tg/@v2rayngvpn": {
       "status": "OK",
-      "count": 53
+      "count": 59
     },
     "tg/@clash_node_share": {
       "status": "OK",
@@ -91,24 +91,24 @@
       "count": 0
     }
   },
-  "raw_uris": 18952,
-  "parsed_unique": 11411,
+  "raw_uris": 18848,
+  "parsed_unique": 11347,
   "tcp_reachable": 2000,
-  "verified_working_google": 590,
+  "verified_working_google": 115,
   "speed_threshold_MBps": 2.0,
-  "speed_pass": 576,
-  "served_count": 576,
+  "speed_pass": 112,
+  "served_count": 112,
   "served_mode": "speed>=2.00MBps",
   "criterion": "real download MB/s via mihomo per-node listener (cloudflare/cachefly/ovh)",
   "speed_distribution": {
-    "ge_0.5MBps": 590,
-    "ge_1MBps": 590,
-    "ge_2MBps": 576,
-    "ge_3MBps": 555,
-    "ge_5MBps": 146,
-    "ge_8MBps": 76,
-    "ge_10MBps": 67
+    "ge_0.5MBps": 115,
+    "ge_1MBps": 115,
+    "ge_2MBps": 112,
+    "ge_3MBps": 107,
+    "ge_5MBps": 99,
+    "ge_8MBps": 90,
+    "ge_10MBps": 90
   },
-  "best_MBps": 105.514,
-  "median_MBps": 4.798
+  "best_MBps": 65.361,
+  "median_MBps": 32.874
 }
